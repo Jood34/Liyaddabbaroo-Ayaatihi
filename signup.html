@@ -7,10 +7,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="signup">
-<header class="top"><button class="icon" id="menu" aria-label="القائمة">☰</button><img src="images/title.png" alt="ليدبروا آياته"><div><button class="icon" id="theme" aria-label="فاتح أو غامق">☾</button><button class="icon" id="reload" aria-label="تحديث">↻</button></div></header>
-<aside id="side"><a href="index.html">الرئيسية</a><a href="index.html#about">عن البرنامج</a><a href="index.html#how">آلية البرنامج</a><a href="login.html">تسجيل الدخول</a><a href="signup.html">إنشاء حساب</a><nav id="nav"></nav><hr>
-<label>الخط<select id="font"><option value="Elgharib">الغريب</option><option value="Zyaea">ZYAEA</option><option value="Arslan">أرسلان وسام</option><option value="Tahoma">عادي</option></select></label>
-<label>حجم الخط<select id="size"><option value="90">صغير</option><option value="100">متوسط</option><option value="120">كبير</option></select></label></aside>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<style>.frame::before,.frame::after,.paint{filter:url(#wc)}</style>
+<header class="top"><div class="r"><button class="icon" id="menu" aria-label="القائمة"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="title.png" alt="ليدبروا آياته"><div><button class="icon" id="theme" aria-label="فاتح أو غامق"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path id="ti" d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11z"/></svg></button><button class="icon" id="reload" aria-label="تحديث"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M18 3v4h-4"/></svg></button></div></div>
+<div class="r"><label>الخط <select id="font"><option value="Zyaea">ناعم (الأساسي)</option><option value="Elgharib">مزخرف طويل</option><option value="Arslan">خط اليد (وسام)</option><option value="Tahoma">بسيط</option></select></label><label>الحجم <select id="size"><option value="90">صغير</option><option value="100">متوسط</option><option value="120">كبير</option></select></label></div></header>
+<aside id="side"><a href="index.html">الرئيسية</a><a href="index.html#about">عن البرنامج</a><a href="index.html#how">آلية البرنامج</a><a href="login.html">تسجيل الدخول</a><a href="signup.html">إنشاء حساب</a><nav id="nav"></nav></aside>
 <main id="app"><section><h2>إنشاء حساب</h2><form><input name="name" placeholder="الاسم" required><input name="email" type="email" placeholder="البريد الإلكتروني" required><input name="pass" type="password" placeholder="كلمة المرور" minlength="8" required><button class="main" value="signup">إنشاء حساب</button><p id="msg" role="alert"></p><p><a href="login.html">لديك حساب؟ سجّلي الدخول</a></p><small></small></form></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="design.js"></script>
