@@ -22,3 +22,14 @@ progress{width:100%;height:.8rem;accent-color:var(--green)}
 .row{display:flex;justify-content:space-between}
 small{color:var(--muted)}a{color:var(--green)}
 h1{font-family:Arslan,serif}h2{font-family:Zyaea,serif}body{font-family:Elgharib,Tahoma,sans-serif}
+h1 {
+  font-family: Arslan, serif;
+}
+
+h2 {
+  font-family: Zyaea, serif;
+}
+
+body {
+  font-family: Elgharib, Tahoma, sans-serif;
+}
