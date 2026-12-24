@@ -1,0 +1,43 @@
+<!doctype html>
+
+  <form id="signup-form">
+
+    <input
+      name="name"
+      type="text"
+      placeholder="الاسم"
+      autocomplete="name"
+      required
+    >
+
+    <input
+      name="email"
+      type="email"
+      placeholder="البريد الإلكتروني"
+      autocomplete="email"
+      required
+    >
+
+    <input
+      name="pass"
+      type="password"
+      placeholder="كلمة المرور"
+      minlength="8"
+      autocomplete="new-password"
+      required
+    >
+
+    <button class="main" type="submit">
+      إنشاء حساب
+    </button>
+
+    <p id="msg" role="alert" aria-live="polite"></p>
+
+    <p>
+      <a href="login.html">
+        لديك حساب؟ سجّلي الدخول
+      </a>
+    </p>
+
+  </form>
+</section>
