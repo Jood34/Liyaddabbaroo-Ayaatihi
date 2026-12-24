@@ -1,43 +1,23 @@
 <!doctype html>
-
-  <form id="signup-form">
-
-    <input
-      name="name"
-      type="text"
-      placeholder="الاسم"
-      autocomplete="name"
-      required
-    >
-
-    <input
-      name="email"
-      type="email"
-      placeholder="البريد الإلكتروني"
-      autocomplete="email"
-      required
-    >
-
-    <input
-      name="pass"
-      type="password"
-      placeholder="كلمة المرور"
-      minlength="8"
-      autocomplete="new-password"
-      required
-    >
-
-    <button class="main" type="submit">
-      إنشاء حساب
-    </button>
-
-    <p id="msg" role="alert" aria-live="polite"></p>
-
-    <p>
-      <a href="login.html">
-        لديك حساب؟ سجّلي الدخول
-      </a>
-    </p>
-
-  </form>
-</section>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إنشاء حساب</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="signup">
+<header><h1>لِيَدَّبَّرُوا آيَاتِهِ</h1><nav id="nav"></nav></header>
+<main id="app"><section><h2>إنشاء حساب</h2>
+<form>
+<input name="name" placeholder="الاسم" required>
+<input name="email" type="email" placeholder="البريد الإلكتروني" required>
+<input name="pass" type="password" placeholder="كلمة المرور" minlength="8" required>
+<button class="main" value="signup">إنشاء حساب</button>
+<p id="msg" role="alert"></p>
+<p><a href="login.html">لديك حساب؟ سجّلي الدخول</a></p>
+</form></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
