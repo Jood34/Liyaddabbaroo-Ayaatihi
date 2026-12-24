@@ -7,17 +7,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="login">
-<header><h1>لِيَدَّبَّرُوا آيَاتِهِ</h1><nav id="nav"></nav></header>
-<main id="app"><section><h2>تسجيل الدخول</h2>
-<form>
-<input name="email" type="email" placeholder="البريد الإلكتروني" required>
-<input name="pass" type="password" placeholder="كلمة المرور" minlength="8" required>
-<button class="main" value="login">تسجيل الدخول</button>
-<button value="reset" formnovalidate>نسيت كلمة المرور</button>
-<p id="msg" role="alert"></p>
-<p><a href="signup.html">إنشاء حساب جديد</a></p>
-</form></section></main>
+<header class="top"><button class="icon" id="menu" aria-label="القائمة">☰</button><img src="images/title.png" alt="ليدبروا آياته"><div><button class="icon" id="theme" aria-label="فاتح أو غامق">☾</button><button class="icon" id="reload" aria-label="تحديث">↻</button></div></header>
+<aside id="side"><a href="index.html">الرئيسية</a><a href="index.html#about">عن البرنامج</a><a href="index.html#how">آلية البرنامج</a><a href="login.html">تسجيل الدخول</a><a href="signup.html">إنشاء حساب</a><nav id="nav"></nav><hr>
+<label>الخط<select id="font"><option value="Elgharib">الغريب</option><option value="Zyaea">ZYAEA</option><option value="Arslan">أرسلان وسام</option><option value="Tahoma">عادي</option></select></label>
+<label>حجم الخط<select id="size"><option value="90">صغير</option><option value="100">متوسط</option><option value="120">كبير</option></select></label></aside>
+<main id="app"><section><h2>تسجيل الدخول</h2><form><input name="email" type="email" placeholder="البريد الإلكتروني" required><input name="pass" type="password" placeholder="كلمة المرور" minlength="8" required><button class="main" value="login">تسجيل الدخول</button><button value="reset" formnovalidate>نسيت كلمة المرور</button><p id="msg" role="alert"></p><p><a href="signup.html">إنشاء حساب جديد</a></p><small></small></form></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="design.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
