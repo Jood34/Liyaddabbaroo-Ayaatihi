@@ -1,0 +1,18 @@
+const TELEGRAM = "https://t.me/Uns_AlQuran1";
+(()=>{
+const $=id=>document.getElementById(id),root=document.documentElement;
+const load=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const theme=t=>{root.dataset.theme=t;$("theme").textContent=t==="dark"?"☀":"☾"};
+const font=f=>{root.style.setProperty("--font",f);$("font").value=f};
+const size=s=>{if(!["90","100","120"].includes(s))s="100";root.style.fontSize=s+"%";$("size").value=s};
+theme(load("theme",matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+font(load("font","Elgharib"));size(load("size","100"));
+$("theme").onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";theme(t);save("theme",t)};
+$("font").onchange=e=>{font(e.target.value);save("font",e.target.value)};
+$("size").onchange=e=>{size(e.target.value);save("size",e.target.value)};
+$("reload").onclick=()=>location.reload();
+$("menu").onclick=e=>{e.stopPropagation();$("side").classList.toggle("open")};
+document.addEventListener("click",e=>{if(!$("side").contains(e.target)||e.target.closest("a,[data-view]"))$("side").classList.remove("open")},true);
+const tg=$("tg");if(tg){if(TELEGRAM)tg.href=TELEGRAM;else tg.onclick=e=>{e.preventDefault();tg.textContent="رابط التيليجرام قريبًا"}}
+})();
