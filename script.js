@@ -1,5 +1,6 @@
+// ضعي هنا القيمتين من Supabase: Project Settings ثم API
 const SUPABASE_URL = "https://mdriflfeaqchcgaccqvw.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_kIOY9cSmAbzATvJUbM4Oag_BWuy-i1Y";  
+const SUPABASE_KEY = "sb_publishable_kIOY9cSmAbzATvJUbM4Oag_BWuy-i1Y";
 
 const TASKS=["إتمام القراءة","الاستماع للتلاوة","قراءة التفسير","دراسة غريب القرآن"];
 const page=document.body.dataset.page;
@@ -18,7 +19,7 @@ const mine=()=>q(db.from("progress").select("day,task").eq("user_id",me.id));
 const lesson=async()=>await q(db.from("lessons").select("*").eq("day",day).maybeSingle());
 
 const views={
-home:async()=>`<section><h2>عن البرنامج</h2><p>رحلة استعداد لرمضان مدتها 25 يومًا، لكل يوم ورد وأربع مهام، وكل مهمة 25% من إنجاز اليوم.</p></section>`+(me?"":`<section><a href="login.html">تسجيل الدخول</a> أو <a href="signup.html">إنشاء حساب</a></section>`),
+home:async()=>"",
 today:async()=>{const done=await mine(),l=await lesson(),mineToday=done.filter(x=>x.day===day);
 return `<section>${grid(done)}</section><section><h2>مقرر اليوم ${day}</h2>`+(l?`<p><b>${esc(l.wird)}</b></p><p>${esc(l.reading)}</p>${link(l.audio,"الاستماع للتلاوة")}${link(l.tafsir,"التفسير")}<p style="white-space:pre-line">${esc(l.gharib)}</p>${TASKS.map((t,i)=>`<label class="task"><input type="checkbox" data-task="${i}" ${mineToday.some(x=>x.task===i)?"checked":""}>${t}</label>`).join("")}${bar("إنجاز اليوم",mineToday.length*25)}`:"<p>لم يُنشر هذا المقرر بعد.</p>")+`</section>`},
 journey:async()=>{const done=await mine(),n=days.map(d=>done.filter(x=>x.day===d).length),full=n.filter(c=>c===4).length;
@@ -32,10 +33,11 @@ return `<section><h2>المقررات</h2>${grid()}<form data-kind="lesson">${[[
 };
 
 async function render(){
-if(page!=="index"){nav.innerHTML='<a href="index.html">الرئيسية</a>';return}
+if(page!=="index")return;
 const tabs=me?[["home","الرئيسية"],["today","ورد اليوم"],["journey","رحلتي"],...(me.role!=="participant"?[["sup","الإشراف"]]:[]),...(me.role==="admin"?[["admin","الإدارة"]]:[]),["out","خروج"]]:[];
 if(!me)view="home";
 nav.innerHTML=tabs.map(([v,t])=>`<button data-view="${v}" aria-current="${v===view}">${t}</button>`).join("");
+document.body.dataset.view=view;
 app.innerHTML=await views[view]();
 }
 
@@ -65,7 +67,8 @@ location.href="index.html#today";
 });
 
 (async()=>{
-if(!db){if(page==="index")app.innerHTML="<section>لم يُربط الموقع بقاعدة البيانات بعد. ضعي مفاتيح Supabase في script.js.</section>";return}
+if(!db){if(page==="index")document.body.dataset.view=view;
+app.innerHTML="<section>لم يُربط الموقع بقاعدة البيانات بعد. </section>";return}
 db.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){recovering=true;const m=document.querySelector("[name=email]");if(m){m.required=false;say("اكتبي كلمة المرور الجديدة ثم اضغطي الزر")}}});
 const{data:{session}}=await db.auth.getSession();
 if(session){const{data}=await db.from("profiles").select("*").eq("id",session.user.id).single();me=data?.active?data:null}
