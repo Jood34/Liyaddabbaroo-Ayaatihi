@@ -1,25 +1,40 @@
 @font-face{font-family:Arslan;src:url(fonts/arslan.ttf);font-display:swap}
 @font-face{font-family:Zyaea;src:url(fonts/zyaea.ttf);font-display:swap}
 @font-face{font-family:Elgharib;src:url(fonts/elgharib.otf);font-display:swap}
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f3f5ee;--card:#fdfdf8;--ink:#24382a;--green:#4a6b42;--on:#fff;--soft:#dce6d0;--mist:#dbe7e9;--muted:#5f6f66}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d120f;--card:#1b231e;--ink:#eef2ea;--green:#7fb48a;--on:#0d120f;--soft:#2a352d;--mist:#1c2a2e;--muted:#a4b0a7}}
+:root{--bg:#eef3ea;--card:#fbfaf5;--ink:#2f4030;--green:#4c6b45;--on:#fbfaf5;--soft:#c9d5b4;--mist:#d6e5e6;--rock:#5d5566;--font:Elgharib}
+:root[data-theme=dark]{color-scheme:dark;--bg:#18201a;--card:#232d25;--ink:#eef3ea;--green:#a9c08e;--on:#18201a;--soft:#45553f;--mist:#2b3a3b;--rock:#b9b0c2}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 Elgharib,Tahoma,sans-serif}
-main{max-width:34rem;margin:auto;padding:1rem}
-header{background:linear-gradient(var(--mist),var(--bg));text-align:center;padding:1.5rem 1rem}
-h1,h2{margin:.3rem 0;line-height:1.7}
-h1{font-family:Arslan,serif}
-h2{font-family:Zyaea,serif}
-nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-button{font:inherit;border:1px solid var(--green);background:none;color:var(--ink);border-radius:2rem;padding:.3rem 1rem;cursor:pointer}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.9 var(--font),Tahoma,sans-serif}
+body::before{content:"";position:fixed;inset:0;background:url(images/bg.jpg) center bottom/cover;opacity:.45;z-index:-1}
+:root[data-theme=dark] body::before{opacity:.14}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:.4rem .7rem;background:var(--card);border-bottom:1px solid var(--soft)}
+.top img{height:2.8rem}
+:root[data-theme=dark] :is(.top,.hero) img{filter:brightness(1.9) saturate(.7)}
+.top div{display:flex;gap:.3rem}
+.icon{width:2.4rem;height:2.4rem;padding:0}
+aside{position:fixed;top:0;bottom:0;right:0;width:min(17rem,82%);z-index:10;background:var(--card);padding:1rem;overflow:auto;transform:translateX(105%);visibility:hidden;transition:.25s;box-shadow:0 0 2rem #0004}
+aside.open{transform:none;visibility:visible}
+aside a{display:block;padding:.3rem 0}
+nav{display:flex;flex-direction:column;gap:.5rem;margin:.5rem 0}
+main,#landing{max-width:34rem;margin:auto;padding:0 1rem}
+body[data-view]:not([data-view=home]) #landing{display:none}
+.hero{text-align:center;padding:2rem 0 1rem}
+.hero img{width:100%}
+.verses{font-family:Zyaea,serif;font-size:1.25rem;line-height:2.4}
+button,.btn{display:inline-block;font:inherit;text-decoration:none;background:var(--card);color:var(--ink);border:2px solid var(--soft);border-radius:3rem;padding:.35rem 1.4rem;box-shadow:0 2px 6px #5d556622;cursor:pointer}
 button.main,button[aria-current=true]{background:var(--green);color:var(--on)}
-section{background:var(--card);border-radius:1rem;padding:1rem;margin-bottom:1rem}
-input,textarea,select{width:100%;font:inherit;padding:.5rem;margin-bottom:.7rem;border:1px solid var(--soft);border-radius:.5rem;background:var(--bg);color:var(--ink)}
+hr{border:0;border-top:1px solid var(--rock);opacity:.4;margin:1.5rem 0}
+h1,h2{font-family:Zyaea,serif;color:var(--green);margin:.3rem 0}
+section{background:var(--card);border-radius:1.2rem;padding:1rem;margin:1rem 0}
+.way{display:flex;gap:.8rem;align-items:center;margin:.8rem 0}
+.way svg{flex:none;width:2.6rem;height:2.6rem;padding:.5rem;border-radius:50%;background:var(--mist);fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer{text-align:center;padding:1.5rem 1rem}
+input,textarea,select{width:100%;font:inherit;padding:.5rem;margin-bottom:.7rem;border:1px solid var(--soft);border-radius:.8rem;background:var(--card);color:var(--ink)}
 .task{display:flex;gap:.7rem;padding:.6rem 0;align-items:center}
 .task input{width:1.3rem;height:1.3rem;margin:0;accent-color:var(--green)}
 progress{width:100%;height:.8rem;accent-color:var(--green)}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
-.grid button{border-radius:.5rem;padding:.4rem 0}
+.grid button{border-radius:.6rem;padding:.3rem 0}
 .row{display:flex;justify-content:space-between}
-small{color:var(--muted)}
 a{color:var(--green)}
