@@ -1,6 +1,5 @@
-// ضعي هنا القيمتين من Supabase: Project Settings ثم API
 const SUPABASE_URL = "https://mdriflfeaqchcgaccqvw.supabase.co/rest/v1/";
-const SUPABASE_KEY = "sb_publishable_kIOY9cSmAbzATvJUbM4Oag_BWuy-i1Y";
+const SUPABASE_KEY = "sb_publishable_kIOY9cSmAbzATvJUbM4Oag_BWuy-i1Y"; 
 
 const TASKS=["إتمام القراءة","الاستماع للتلاوة","قراءة التفسير","دراسة غريب القرآن"];
 const page=document.body.dataset.page;
@@ -67,8 +66,7 @@ location.href="index.html#today";
 });
 
 (async()=>{
-if(!db){if(page==="index")document.body.dataset.view=view;
-app.innerHTML="<section>لم يُربط الموقع بقاعدة البيانات بعد. </section>";return}
+if(!db){document.body.dataset.view="home";if(page==="index")app.innerHTML="<section>لم يُربط الموقع بقاعدة البيانات بعد.</section>";return}
 db.auth.onAuthStateChange(ev=>{if(ev==="PASSWORD_RECOVERY"){recovering=true;const m=document.querySelector("[name=email]");if(m){m.required=false;say("اكتبي كلمة المرور الجديدة ثم اضغطي الزر")}}});
 const{data:{session}}=await db.auth.getSession();
 if(session){const{data}=await db.from("profiles").select("*").eq("id",session.user.id).single();me=data?.active?data:null}
