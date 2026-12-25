@@ -1,3 +1,4 @@
+
 const TELEGRAM = "https://t.me/Uns_AlQuran1";
 (()=>{
 const $=id=>document.getElementById(id),root=document.documentElement;
@@ -11,8 +12,10 @@ font(load("font2","Zyaea"));size(load("size","100"));
 $("theme").onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";theme(t);save("theme",t)};
 $("font").onchange=e=>{font(e.target.value);save("font2",e.target.value)};
 $("size").onchange=e=>{size(e.target.value);save("size",e.target.value)};
+$("aa").onclick=()=>$("fontbox").classList.toggle("open");
+document.addEventListener("click",e=>{if(!e.target.closest("#aa,#fontbox"))$("fontbox").classList.remove("open")});
 $("reload").onclick=()=>location.reload();
 $("menu").onclick=e=>{e.stopPropagation();$("side").classList.toggle("open")};
 document.addEventListener("click",e=>{if(!$("side").contains(e.target)||e.target.closest("a,[data-view]"))$("side").classList.remove("open")},true);
-const tg=$("tg");if(tg){if(TELEGRAM)tg.href=TELEGRAM;else tg.onclick=e=>{e.preventDefault();tg.textContent="رابط التيليجرام قريبًا"}}
+document.querySelectorAll(".tg").forEach(x=>{if(TELEGRAM)x.href=TELEGRAM;else x.onclick=e=>{e.preventDefault();x.textContent="رابط التيليجرام قريبًا"}});
 })();
